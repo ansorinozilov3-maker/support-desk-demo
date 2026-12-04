@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Support Desk</title>
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>.demo-ribbon{position:fixed;z-index:9999;bottom:10px;left:50%;transform:translateX(-50%);padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--muted);font:600 11px/1.2 system-ui;box-shadow:0 6px 24px #0003;white-space:nowrap}#logoutBtn{display:none!important}</style>
+</head>
+<body>
+
+<!-- ============ ВХОД ============ -->
+<section id="login" class="auth" hidden>
+  <div class="auth-card">
+    <div class="logo"><i data-i="chat"></i></div>
+    <h1 id="loginBrand">Support Desk</h1>
+    <p class="sub">Войдите, чтобы открыть панель поддержки</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="lbl" for="loginUser">Логин</label>
+      <input class="input" id="loginUser" type="text" autocomplete="username" placeholder="Ваш логин" required>
+      <label class="lbl" for="loginPass">Пароль</label>
+      <div class="pw">
+        <input class="input" id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••••••" required>
+        <button class="icon-btn" id="togglePw" type="button" title="Показать пароль"><i data-i="eye"></i></button>
+      </div>
+      <p class="err" id="loginErr"></p>
+      <button class="btn block" id="loginBtn" type="submit" style="margin-top:6px;height:46px">Войти</button>
+    </form>
+    <p class="auth-foot">Доступ только для сотрудников</p>
+  </div>
+</section>
+
+<!-- ============ ПАНЕЛЬ ============ -->
+<div id="app" hidden>
+  <aside class="side">
+    <div class="side-top">
+      <div class="logo"><i data-i="chat"></i></div>
+      <div class="brand"><b id="brandName">Support Desk</b><span>Центр поддержки</span></div>
+      <button class="icon-btn" id="notifyBtn" title="Уведомления"><i data-i="bell"></i></button>
+      <button class="icon-btn" id="themeBtn" title="Светлая / тёмная тема"><i data-i="sun"></i></button>
+      <button class="icon-btn" id="staffBtn" title="Сотрудники" hidden><i data-i="users"></i></button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statFree">–</b><span>Свободные</span></div>
+      <div class="stat"><b id="statWork">–</b><span>В работе</span></div>
+      <div class="stat"><b id="statResp">–</b><span>Ср. ответ</span></div>
+      <div class="stat"><b id="statRate">–</b><span>Оценка</span></div>
+    </div>
+
+    <div class="search"><i data-i="search"></i><input class="input" id="q" type="search" placeholder="Поиск по клиентам и сообщениям"></div>
+    <div class="seg" id="tabs">
+      <button data-f="active" class="on">Активные <em></em></button>
+      <button data-f="free">Свободные <em></em></button>
+      <button data-f="mine">Мои <em></em></button>
+      <button data-f="closed">Архив <em></em></button>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <div class="me">
+      <div class="avatar sm" id="meAvatar">?</div>
+      <div class="me-info"><b id="meName">—</b><span id="meRole"></span></div>
+      <button class="icon-btn" id="profileBtn" title="Профиль и фото"><i data-i="camera"></i></button>
+      <button class="icon-btn" id="logoutBtn" title="Выйти"><i data-i="logout"></i></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="placeholder" id="placeholder">
+      <div class="logo"><i data-i="chat"></i></div>
+      <b>Выберите обращение</b>
+      Откройте обращение слева, чтобы прочитать переписку и ответить клиенту.
+    </div>
+
+    <section id="chat" class="chatpane" hidden>
+      <div class="chead">
+        <button class="icon-btn back" id="backBtn" title="Назад"><i data-i="back"></i></button>
+        <div class="avatar" id="cAvatar">?</div>
+        <div class="chead-info"><b id="cName">—</b><span id="cSub"></span></div>
+        <div class="chead-actions">
+          <button class="icon-btn" id="histBtn" title="Все обращения клиента"><i data-i="clock"></i></button>
+          <span id="cActions" style="display:contents"></span>
+        </div>
+      </div>
+      <div class="claim" id="claim" hidden></div>
+      <div class="hist" id="hist" hidden></div>
+      <div class="msgs" id="msgs"></div>
+
+      <div class="composer" id="composer">
+        <div id="chip" hidden></div>
+        <div class="qr" id="qr" hidden></div>
+        <div class="dock" id="dock">
+          <input type="file" id="fileInput" hidden>
+          <button class="icon-btn" id="attachBtn" type="button" title="Прикрепить файл"><i data-i="clip"></i></button>
+          <button class="icon-btn" id="qrBtn" type="button" title="Быстрые ответы"><i data-i="zap"></i></button>
+          <textarea id="text" rows="1" placeholder="Напишите ответ клиенту…"></textarea>
+          <button class="send" id="sendBtn" type="button" title="Отправить (Enter)"><i data-i="send"></i></button>
+        </div>
+      </div>
+      <div class="drop" id="drop" hidden>Отпустите файл, чтобы прикрепить</div>
+    </section>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="demo-ribbon">ДЕМО · ВХОД ОТ ИМЕНИ ВЛАДЕЛЬЦА · ТЕСТОВЫЕ ДАННЫЕ</div>
+<script src="assets/demo-api.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
