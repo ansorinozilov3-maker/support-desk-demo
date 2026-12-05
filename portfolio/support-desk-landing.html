@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Support Desk — поддержка в Telegram без хаоса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0a0a0a;--card2:#111;--line:#1f1f1f;--line2:#2e2e2e;--text:#ededed;--mute:#8f8f8f;--on:#ededed;--on-text:#000;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#fafafa;--card:#fff;--card2:#f4f4f4;--line:#eaeaea;--line2:#d4d4d4;--text:#171717;--mute:#666;--on:#171717;--on-text:#fff}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.005em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:8px;font:500 14.5px var(--font);background:var(--on);color:var(--on-text);box-shadow:0 0 0 1px transparent;cursor:pointer;transition:opacity .12s}
+.btn:hover{opacity:.86}
+.btn.alt{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.alt:hover{background:var(--card2);opacity:1}
+.btn.sm{height:34px;padding:0 14px;font-size:13.5px}
+.hl{color:var(--mute)}
+
+.top{position:relative;z-index:3;border-bottom:1px solid var(--line)}
+.nav{height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--on);color:var(--on-text);display:grid;place-items:center}
+.mark svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000 25%,transparent 78%)}
+.hero-in{position:relative;text-align:center;padding:clamp(72px,12vw,150px) 0 clamp(64px,9vw,110px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mute);font-size:12.5px;font-weight:500;margin-bottom:26px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--text);display:inline-block}
+h1{font-weight:600;font-size:clamp(40px,7.4vw,84px);line-height:1.02;letter-spacing:-.05em}
+.sub{max-width:600px;margin:22px auto 32px;color:var(--mute);font-size:clamp(16px,1.8vw,19px)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+section{padding:clamp(64px,9vw,112px) 0 0}
+h2{text-align:center;font-weight:600;font-size:clamp(28px,4.2vw,44px);line-height:1.08;letter-spacing:-.04em}
+.lead{text-align:center;color:var(--mute);margin:12px auto 0;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-1px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.05em;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+
+.rows{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 26px}
+.row{display:grid;grid-template-columns:1fr minmax(30px,1.6fr) 1fr;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-size:clamp(17px,2.4vw,26px);font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.row b:last-child{text-align:right;color:var(--mute)}
+.row .dots{border-top:1px dashed var(--line2);position:relative;height:0}
+.row .dots i{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-style:normal;color:var(--mute);font-size:12.5px;text-align:center;width:min(100%,300px)}
+.soon{display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--on);color:var(--on-text);font-size:12px;font-weight:500;letter-spacing:0}
+
+.price{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.price>div{padding:30px}
+.price>div+div{border-left:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px;margin:12px 0 24px}
+.seg button{border:0;background:none;color:var(--mute);font:500 13.5px var(--font);padding:8px 18px;border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--on);color:var(--on-text)}
+.amount{font-size:clamp(48px,7vw,76px);font-weight:600;letter-spacing:-.06em;line-height:1}
+.note{color:var(--mute);margin:8px 0 26px}
+.list{list-style:none}
+.list li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+.list li:last-child{border-bottom:0}
+.list li.off{opacity:.3}
+.tick{flex:none;width:20px;height:20px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center}
+.tick svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.label{color:var(--mute);font-size:13px;font-weight:500}
+
+.faq{max-width:760px;margin:40px auto 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:500;font-size:15.5px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 18px}
+
+.final{margin:clamp(64px,9vw,112px) auto 0;text-align:center;border-top:1px solid var(--line);padding:clamp(56px,8vw,96px) 20px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 60% 90% at 50% 100%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 60% 90% at 50% 100%,#000 20%,transparent 75%)}
+.final>*{position:relative}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 0 32px;border-top:1px solid var(--line)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+  .stats{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px;padding:20px 0}.row b:last-child{text-align:left}
+  .row .dots{border-top-width:0;height:auto}.row .dots i{position:static;transform:none;display:block;width:auto;text-align:left;font-size:13px}
+  .rows{padding:0 18px}
+  .price{grid-template-columns:1fr}.price>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.6-.8L3 21l1.9-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg></span>Support Desk</a>
+  <a class="btn sm" href="#how">Как это работает</a>
+</div></header>
+<div class="hero"><div class="wrap hero-in">
+  <div class="eyebrow"><i></i>Поддержка в Telegram, запуск за 10 минут</div>
+  <h1>Поддержка клиентов<br><span class="hl">без хаоса</span></h1>
+  <p class="sub">Клиенты пишут боту, сотрудники отвечают с сайта. Обращения, роли, заметки и статистика уже внутри.</p>
+  <div class="cta"><a class="btn" href="#how">Посмотреть, как работает</a><a class="btn alt" href="#price">Выбрать тариф</a></div>
+</div></div>
+
+<main class="wrap">
+  <div class="stats rv" style="margin-top:28px">
+    <div class="stat"><b>10 мин</b><span>от архива до работающей поддержки</span></div>
+    <div class="stat"><b>2 часа</b><span>таймер: нет ответа, обращение вернётся в очередь</span></div>
+    <div class="stat"><b>3 роли</b><span>владелец, заместитель, администратор</span></div>
+  </div>
+
+  <section id="how">
+    <h2 class="rv">Как Support Desk <span class="hl">ведёт обращение</span></h2>
+    <p class="lead rv">От первого сообщения клиента до оценки качества</p>
+    <div class="rows rv">
+      <div class="row"><b>Клиент пишет в Telegram</b><div class="dots"><i>Текст, фото, файлы и голосовые попадают в панель</i></div><b>заявка на сайте</b></div>
+      <div class="row"><b>Сотрудник жмёт «Взять»</b><div class="dots"><i>Остальные сотрудники это обращение не видят</i></div><b>закрепляется</b></div>
+      <div class="row"><b>Нет ответа 2 часа</b><div class="dots"><i>Время настраивается одной строкой</i></div><b>в очередь</b></div>
+      <div class="row"><b>Клиент ставит оценку</b><div class="dots"><i>Время ответа и рейтинг видны сразу</i></div><b>в статистику</b></div>
+      <div class="row"><b>ИИ-ассистент</b><div class="dots"><i>Отвечает по базе знаний в тоне ваших операторов</i></div><b>скоро<span class="soon">в работе</span></b></div>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2 class="rv">Один продукт, <span class="hl">платите один раз</span></h2>
+    <div class="price rv">
+      <div>
+        <div class="label">Support Desk</div>
+        <div class="seg" id="seg"><button class="on" data-p="lic">Лицензия</button><button data-p="key">Под ключ</button></div>
+        <div class="amount" id="amount">3 000 ₽</div>
+        <p class="note" id="note">разовая оплата, без подписки</p>
+        <div class="cta" style="justify-content:flex-start"><a class="btn" href="https://t.me/your_username">Купить в Telegram</a><a class="btn alt" href="#faq">Вопросы</a></div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:6px">В комплекте</div>
+        <ul class="list" id="list">
+          <li data-k="all"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Telegram-бот и веб-панель сотрудников</li>
+          <li data-k="all"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Роли, приглашения и сброс пароля по ссылке</li>
+          <li data-k="all"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Таймер ответа, оценки и статистика</li>
+          <li data-k="all"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Шаблоны ответов, файлы, голосовые, аватарки</li>
+          <li data-k="key"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Установка на ваш сервер и HTTPS</li>
+          <li data-k="key"><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Настройка бота под ваш бренд и 7 дней поддержки</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="rv">Частые <span class="hl">вопросы</span></h2>
+    <div class="faq rv">
+      <details><summary>Нужен ли свой сервер?</summary><p>Подойдёт любой VPS или обычный компьютер с Python или Docker. В тарифе «Под ключ» мы устанавливаем всё сами.</p></details>
+      <details><summary>Сколько сотрудников можно подключить?</summary><p>Сколько нужно. Приглашения создаются прямо в панели, ограничений по числу нет.</p></details>
+      <details><summary>Где хранятся данные клиентов?</summary><p>На вашем сервере, в вашей базе. Мы их не видим и никуда не передаём.</p></details>
+      <details><summary>Когда будут ИИ-ответы?</summary><p>Они в разработке: база знаний и ответы в стиле ваших операторов с передачей сложных вопросов человеку. Покупатели получат их обновлением.</p></details>
+    </div>
+  </section>
+</main>
+
+<div class="final rv">
+    <h2>Запустите поддержку <span class="hl">сегодня</span></h2>
+    <p class="lead" style="margin-bottom:30px">Напишите нам в Telegram, покажем демо и ответим на вопросы</p>
+    <a class="btn" href="https://t.me/your_username">Написать в Telegram</a>
+  </div>
+<footer>© Support Desk</footer>
+
+<script>
+(function () {
+  var plans = {
+    lic: { amount: "3 000 ₽", note: "разовая оплата, без подписки" },
+    key: { amount: "5 000 ₽", note: "разовая оплата, мы всё установим" }
+  };
+  var seg = document.getElementById("seg");
+  function show(p) {
+    seg.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.p === p); });
+    document.getElementById("amount").textContent = plans[p].amount;
+    document.getElementById("note").textContent = plans[p].note;
+    document.querySelectorAll("#list li").forEach(function (li) { li.classList.toggle("off", li.dataset.k === "key" && p === "lic"); });
+  }
+  seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) show(b.dataset.p); });
+  show("lic");
+
+  var items = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
